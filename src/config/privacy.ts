@@ -10,12 +10,14 @@ import { Connection, PublicKey } from '@solana/web3.js';
  */
 
 // USD1 (World Liberty Financial) Devnet Mint Address
-export const USD1_MINT_ADDRESS = 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v'; // USDC Devnet (placeholder for USD1)
+export const USD1_MINT_ADDRESS = process.env.USD1_MINT_ADDRESS || 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v';
+export const USD1_DECIMALS = parseInt(process.env.USD1_DECIMALS || '6');
 
 // ShadowWire configuration
 export const SHADOWWIRE_CONFIG = {
-  // Use Solana devnet for the hackathon
-  network: 'devnet',
+  network: process.env.SHADOWWIRE_NETWORK || 'devnet',
+  apiUrl: process.env.SHADOWWIRE_API_URL || 'https://api.shadowwire.dev',
+  apiKey: process.env.SHADOWWIRE_API_KEY,
   
   // Privacy settings for Bulletproofs
   privacy: {
@@ -37,10 +39,13 @@ export const createShadowWireClient = (): ShadowWireClient => {
 // USD1 token configuration
 export const USD1_CONFIG = {
   mint: new PublicKey(USD1_MINT_ADDRESS),
-  decimals: 6, // Standard SPL token decimals
+  decimals: USD1_DECIMALS,
   symbol: 'USD1',
   name: 'USD1 (World Liberty Financial)',
 };
+
+// Provider wallet configuration
+export const PROVIDER_WALLET = process.env.PROVIDER_WALLET_ADDRESS || '';
 
 // ShadowWire privacy flow constants
 export const PRIVACY_FLOW = {
@@ -55,13 +60,13 @@ export const PRIVACY_FLOW = {
 // Privacy transaction constants
 export const PRIVACY_TX_CONFIG = {
   // ZK Proof generation timeout (ms)
-  proofTimeout: 30000,
+  proofTimeout: parseInt(process.env.PRIVACY_TX_TIMEOUT || '30000'),
   
   // Maximum retry attempts for privacy transactions
-  maxRetries: 3,
+  maxRetries: parseInt(process.env.PRIVACY_MAX_RETRIES || '3'),
   
   // Delay between retries (ms)
-  retryDelay: 2000,
+  retryDelay: parseInt(process.env.PRIVACY_RETRY_DELAY || '2000'),
   
   // Privacy fee in lamports
   privacyFee: 10000, // 0.00001 SOL
@@ -71,6 +76,9 @@ export const PRIVACY_TX_CONFIG = {
   
   // Minimum amount for privacy transfer (lamports)
   minPrivacyAmount: 1000000, // 0.001 USD1
+  
+  // Audit key expiry (hours)
+  auditKeyExpiryHours: parseInt(process.env.AUDIT_KEY_EXPIRY_HOURS || '24'),
 };
 
 export default {

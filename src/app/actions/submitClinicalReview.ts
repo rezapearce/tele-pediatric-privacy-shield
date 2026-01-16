@@ -29,7 +29,8 @@ export async function submitClinicalReview(
     language_clinical?: number;
     gross_motor_clinical?: number;
   },
-  finalDiagnosis?: string
+  finalDiagnosis?: string,
+  pediatricianId?: string // Add pediatrician ID parameter
 ): Promise<SubmitClinicalReviewResult> {
   // Log server action invocation and client type
   console.log('[clinical-review] server action called');
@@ -95,7 +96,7 @@ export async function submitClinicalReview(
     // 3. Insert into clinical_reviews table (separates AI from doctor diagnosis)
     const reviewData: any = {
       screening_id: screeningId,
-      pediatrician_id: null, // TODO: Get from auth context when available
+      pediatrician_id: pediatricianId || null, // Use provided pediatrician ID or null
       final_diagnosis: finalDiagnosis || riskLevel,
       recommendations: notes,
       is_published: false,
